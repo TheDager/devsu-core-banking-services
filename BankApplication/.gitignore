@@ -1,0 +1,10 @@
+targe/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+xunitreport.xml
+*.log
+

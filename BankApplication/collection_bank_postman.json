@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "Bank Application",
+    "description": "Colección de los microservicios client (8001) y account (8000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "clientBase", "value": "http://localhost:8001" },
+    { "key": "accountBase", "value": "http://localhost:8000" },
+    { "key": "clientId", "value": "1" },
+    { "key": "accountId", "value": "1" },
+    { "key": "transactionId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"1712345678\",\n  \"name\": \"Luis Dager\",\n  \"password\": \"secret\",\n  \"gender\": \"Masculino\",\n  \"age\": 30,\n  \"address\": \"Guayaquil\",\n  \"phone\": \"0999999999\",\n  \"isActive\": true\n}"
+            },
+            "url": "{{clientBase}}/api/clients"
+          }
+        },
+        {
+          "name": "Listar clientes",
+          "request": { "method": "GET", "url": "{{clientBase}}/api/clients" }
+        },
+        {
+          "name": "Obtener cliente",
+          "request": { "method": "GET", "url": "{{clientBase}}/api/clients/{{clientId}}" }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"dni\": \"1712345678\",\n  \"name\": \"Luis Dager\",\n  \"password\": \"secret\",\n  \"gender\": \"Masculino\",\n  \"age\": 31,\n  \"address\": \"Guayaquil\",\n  \"phone\": \"0999999999\",\n  \"isActive\": true\n}"
+            },
+            "url": "{{clientBase}}/api/clients/{{clientId}}"
+          }
+        },
+        {
+          "name": "Activar o desactivar cliente",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"isActive\": false\n}" },
+            "url": "{{clientBase}}/api/clients/{{clientId}}"
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": { "method": "DELETE", "url": "{{clientBase}}/api/clients/{{clientId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Crear cuenta",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"478758\",\n  \"type\": \"Ahorros\",\n  \"initialAmount\": 1000,\n  \"isActive\": true,\n  \"clientId\": 1\n}"
+            },
+            "url": "{{accountBase}}/api/accounts"
+          }
+        },
+        {
+          "name": "Listar cuentas",
+          "request": { "method": "GET", "url": "{{accountBase}}/api/accounts" }
+        },
+        {
+          "name": "Obtener cuenta",
+          "request": { "method": "GET", "url": "{{accountBase}}/api/accounts/{{accountId}}" }
+        },
+        {
+          "name": "Actualizar cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"number\": \"478758\",\n  \"type\": \"Ahorros\",\n  \"initialAmount\": 1000,\n  \"isActive\": true,\n  \"clientId\": 1\n}"
+            },
+            "url": "{{accountBase}}/api/accounts/{{accountId}}"
+          }
+        },
+        {
+          "name": "Activar o desactivar cuenta",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"isActive\": false\n}" },
+            "url": "{{accountBase}}/api/accounts/{{accountId}}"
+          }
+        },
+        {
+          "name": "Eliminar cuenta",
+          "request": { "method": "DELETE", "url": "{{accountBase}}/api/accounts/{{accountId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Registrar depósito",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-17\",\n  \"type\": \"Deposito\",\n  \"amount\": 600,\n  \"accountId\": 1\n}"
+            },
+            "url": "{{accountBase}}/api/transactions"
+          }
+        },
+        {
+          "name": "Registrar retiro",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-17\",\n  \"type\": \"Retiro\",\n  \"amount\": -200,\n  \"accountId\": 1\n}"
+            },
+            "url": "{{accountBase}}/api/transactions"
+          }
+        },
+        {
+          "name": "Listar movimientos",
+          "request": { "method": "GET", "url": "{{accountBase}}/api/transactions" }
+        },
+        {
+          "name": "Obtener movimiento",
+          "request": { "method": "GET", "url": "{{accountBase}}/api/transactions/{{transactionId}}" }
+        },
+        {
+          "name": "Último movimiento",
+          "request": { "method": "GET", "url": "{{accountBase}}/api/transactions/last/{{accountId}}" }
+        },
+        {
+          "name": "Estado de cuenta",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{accountBase}}/api/transactions/clients/{{clientId}}/report?dateTransactionStart=2026-12-01&dateTransactionEnd=2026-12-31",
+              "host": ["{{accountBase}}"],
+              "path": ["api", "transactions", "clients", "{{clientId}}", "report"],
+              "query": [
+                { "key": "dateTransactionStart", "value": "2026-12-01" },
+                { "key": "dateTransactionEnd", "value": "2026-12-31" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
